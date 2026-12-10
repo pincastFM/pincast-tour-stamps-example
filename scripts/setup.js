@@ -154,7 +154,7 @@ export async function runSetup({
     const endsOn = String(app.app.expiresAt).slice(0, 10)
     out(`Pincast made the test app ${appId}. Its key is saved in .env, which only your account can read and git ignores.\n`)
     out(`shared/app.js and the goldens in test/goldens now name ${appId}.\n\n`)
-    out(`To keep this app past ${endsOn}, open this link while signed in to Pincast. It works once, and .env keeps a copy as PINCAST_CLAIM_URL:\n\n  ${app.claim.url}\n\n`)
+    out(`To keep this app past ${endsOn}, open this link while signed in to Pincast. It works once, and .env keeps a copy as PINCAST_CLAIM_URL:\n\n  ${app.claim.url}\n\nClaiming the app accepts the Pincast developer terms: https://pincast.fm/developers/terms\n\n`)
   } else {
     const info = keyInfo(key)
     if (!info) {
