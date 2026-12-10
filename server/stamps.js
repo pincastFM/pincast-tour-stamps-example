@@ -74,9 +74,10 @@ const ago = seconds => {
 }
 
 /**
- * Checks a stamp's token: { ok: true, stop } or { ok: false, status, error }. In order: its shape, its
- * signature (a constant-time compare), its stop, then its time. A token for one stop with another stop's
- * id written in fails the signature, like any token this server didn't make.
+ * Checks a stamp's token: { ok: true, stop, issuedAt } or { ok: false, status, error }. In order: its shape,
+ * its signature (a constant-time compare), its stop, then its time. A token for one stop with another stop's
+ * id written in fails the signature, like any token this server didn't make. `issuedAt` is when the staff
+ * page made the stamp: STAMP_MINUTES before it runs out.
  */
 export function checkStamp(token, secret, now = new Date()) {
   if (typeof token !== 'string' || !token.trim()) {
@@ -93,5 +94,5 @@ export function checkStamp(token, secret, now = new Date()) {
   if (!stop) return { ok: false, status: 404, error: `This stamp is for a stop that isn't on the tour any more. ${ASK}` }
   const left = Number(exp) - Math.floor(now.getTime() / 1000)
   if (left < 0) return { ok: false, status: 410, error: `This stamp for ${stop.title} ran out ${ago(-left)}. ${ASK}` }
-  return { ok: true, stop }
+  return { ok: true, stop, issuedAt: new Date((Number(exp) - STAMP_MINUTES * 60) * 1000) }
 }

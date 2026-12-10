@@ -33,7 +33,7 @@ const collects = () => api.requests.filter(r => r.operationId === 'postCollect')
 const post = (url, body, headers = {}) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body) })
 
 describe('a good stamp', () => {
-  it("records the stop's card for this guest, as a test_ id under a test key, with `at`", async () => {
+  it("records the stop's card for this guest, as a test_ id under a test key, with the stamp's time as `at`", async () => {
     const { status, body } = await record(stamp('net-loft'))
     expect(status).toBe(200)
     expect(body).toMatchObject({ recorded: true, stop: { id: 'net-loft', title: 'The Net Loft', number: 1 } })
@@ -42,7 +42,20 @@ describe('a good stamp', () => {
     const sent = collects()[0]
     expect(sent.path).toBe('/sets/harbor-tour-stamps/collects')
     expect(sent.headers['x-pincast-key']).toBe(MOCK_KEY)
-    expect(sent.body).toEqual({ card: 'stamp:net-loft', actor: { id: `test_${GUEST}`, source: 'anonymous' }, at: later(2).toISOString() })
+    expect(sent.body).toEqual({ card: 'stamp:net-loft', actor: { id: `test_${GUEST}`, source: 'anonymous' }, at: AT.toISOString() })
+  })
+
+  it('a phone that scans one stamp twice sends the same `at` both times, so Pincast counts it once', async () => {
+    const t = stamp('tide-clock')
+    expect((await record(t, { at: later(1) })).status).toBe(200)
+    expect((await record(t, { at: later(8) })).status).toBe(200)
+    expect(collects().map(r => r.body.at)).toEqual([AT.toISOString(), AT.toISOString()])
+  })
+
+  it('a stamp made later at the same stop sends a later `at`: another visit', async () => {
+    expect((await record(stamp('tide-clock', SECRET, AT), { at: later(1) })).status).toBe(200)
+    expect((await record(stamp('tide-clock', SECRET, later(30)), { at: later(31) })).status).toBe(200)
+    expect(collects().map(r => r.body.at)).toEqual([AT.toISOString(), later(30).toISOString()])
   })
 
   it('a whole group may scan the same code while it lasts: one collect for each phone', async () => {

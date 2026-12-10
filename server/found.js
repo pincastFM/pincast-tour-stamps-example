@@ -16,7 +16,7 @@ export async function recordStamp(env = process.env, guest, form, fetchImpl = fe
   if (!settings.ok) return { status: 500, body: { error: settings.error } }
   const checked = checkStamp(form?.t, settings.secret, now())
   if (!checked.ok) return { status: checked.status, body: { error: checked.error } }
-  const { stop } = checked
+  const { stop, issuedAt } = checked
   const stamped = { id: stop.id, title: stop.title, number: stop.number }
 
   const key = keyFrom(env)
@@ -31,9 +31,12 @@ export async function recordStamp(env = process.env, guest, form, fetchImpl = fe
   if (!guest?.token) return { status: 500, body: { error: 'This phone has no guest yet. Reload the page.' } }
 
   const actor = { id: actorId(guest.token, key), source: 'anonymous' }
+  // `at` is the time the stamp was made, not the time of the scan. Pincast answers a collect sent again with
+  // the same card, person and `at` the way it answered the first and changes nothing, so a second scan of one
+  // stamp counts once, and a stamp made later at the same stop counts as another visit.
   let answer
   try {
-    answer = await pincastFor(key, env, fetchImpl).postCollect(SET_ID, { card: stop.card, actor, at: now().toISOString() })
+    answer = await pincastFor(key, env, fetchImpl).postCollect(SET_ID, { card: stop.card, actor, at: issuedAt.toISOString() })
   } catch (error) {
     log.error(logLine('postCollect', error))
     return refusal(error)

@@ -48,11 +48,11 @@ Building on Pincast is free: keys, the card kit, sign-in, test apps and a listin
 2. It makes a token from the stop's id, a time ten minutes on, and an HMAC-SHA256 of those two keyed with `STAMP_SECRET`. The QR code and the link both open `/stamp?t=<token>`.
 3. A visitor's phone opens the link. The page takes the token out of the address bar and sends it to `POST /api/found`.
 4. The server checks the token's shape, then its signature (a constant-time compare), then that the stop is on the tour, then the time. A token someone edits to another stop's id or a later time fails the signature.
-5. Then it records the card: `postCollect('harbor-tour-stamps', { card: 'stamp:<stop>', actor: { id, source: 'anonymous' }, at })`. The person is this phone's guest, from a cookie the server made.
+5. Then it records the card: `postCollect('harbor-tour-stamps', { card: 'stamp:<stop>', actor: { id, source: 'anonymous' }, at })`. The person is this phone's guest, from a cookie the server made. `at` is the time the staff page made the stamp, so a second scan of one stamp changes nothing, and a stamp made later at the same stop counts as another visit.
 
 ## What the check can't stop
 
-Anyone who sees the QR code while it lasts can use it, and a visitor can text a photo of it to a friend. One shared PIN stands in for staff accounts, and a phone that scans the same code twice records the card twice. For checks that need no staff, the [park trail example](https://github.com/pincastFM/pincast-park-trail-example) checks the phone's location, which anyone can fake, and the [mural walk example](https://github.com/pincastFM/pincast-mural-walk-example) asks for the code on a plaque, which works for anyone who has it.
+Anyone who sees the QR code while it lasts can use it, and a visitor can text a photo of it to a friend. One shared PIN stands in for staff accounts. For checks that need no staff, the [park trail example](https://github.com/pincastFM/pincast-park-trail-example) checks the phone's location, which anyone can fake, and the [mural walk example](https://github.com/pincastFM/pincast-mural-walk-example) asks for the code on a plaque, which works for anyone who has it.
 
 Make `STAMP_SECRET` and `STAFF_PIN` long random values, and keep them out of the repository: in `.env`, which git ignores, or in your host's settings. Anyone who holds `STAMP_SECRET` can make stamps, and anyone who holds `STAFF_PIN` can open the staff page.
 
@@ -93,7 +93,7 @@ npm run build   # builds the page into dist
 npm start       # serves dist and the routes on http://127.0.0.1:4173
 ```
 
-The tests cover good, expired, forged and other-stop stamps; right, wrong and missing PINs; a whole group on one code; a test key always sending a `test_` id; the browser unable to set the person; `at` sent with every collect; no network call with no key; the key in no answer and no log line; `npm run setup` against a local mock; and the kit's conformance suite.
+The tests cover good, expired, forged and other-stop stamps; right, wrong and missing PINs; a whole group on one code; a test key always sending a `test_` id; the browser unable to set the person; the stamp's time sent as `at`, the same on a second scan; no network call with no key; the key in no answer and no log line; `npm run setup` against a local mock; and the kit's conformance suite.
 
 A change to the theme or the face's markup changes the goldens in `test/goldens`. Read the difference, then write them again with `UPDATE_GOLDENS=1 npm test`.
 
