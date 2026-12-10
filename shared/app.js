@@ -1,5 +1,5 @@
-// Who this app is: `id` is the app id in your key. npm run setup sets it for a new test app; for a live key, set it yourself.
-export const APP = { id: 'test-hmffuzcg62', name: 'Harbor Tour', color: '#1F5F7A' }
+// Who this app is. APP.id is the app id in your key: npm run setup puts it here when it makes a test app, and for a live key you set it yourself.
+export const APP = { id: 'test-tourstamps', name: 'Harbor Tour', color: '#1F5F7A' }
 
 // The set this app shows, as it's named in /v1/sets/:set.
 export const SET_ID = 'harbor-tour-stamps'
