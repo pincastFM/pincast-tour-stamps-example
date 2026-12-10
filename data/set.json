@@ -1,0 +1,12 @@
+{
+  "name": "Harbor Tour",
+  "meta": { "face": "stamp", "listed": false },
+  "cards": [
+    { "key": "stamp:net-loft", "type": "stamp", "title": "The Net Loft", "subtitle": "Ropewalk Quay", "fact": "Nets mended while you wait", "rarity": "Common", "url": "https://example.org/harbor-tour/net-loft", "data": { "number": 1, "story": "Two menders patch fishing nets on a long table by the window. Ask them for the knot that never slips." } },
+    { "key": "stamp:tide-clock", "type": "stamp", "title": "The Tide Clock", "subtitle": "Harbormaster's Yard", "fact": "Tells the tide, not the time", "rarity": "Common", "url": "https://example.org/harbor-tour/tide-clock", "data": { "number": 2, "story": "One hand, one face, two high waters a day. Skippers still check it before they leave the quay." } },
+    { "key": "stamp:cleat-street-chandlery", "type": "stamp", "title": "Cleat Street Chandlery", "subtitle": "Cleat Street", "fact": "Brass fittings sold by weight", "rarity": "Uncommon", "url": "https://example.org/harbor-tour/cleat-street-chandlery", "data": { "number": 3, "story": "Rope, lamps and brass in drawers to the ceiling. The counter is an old hatch cover from a cargo boat." } },
+    { "key": "stamp:ferry-bell", "type": "stamp", "title": "The Ferry Bell", "subtitle": "North Slip", "fact": "Rung by hand for every crossing", "rarity": "Common", "url": "https://example.org/harbor-tour/ferry-bell", "data": { "number": 4, "story": "Three rings for the last boat of the night. Late passengers still run for the slip when they hear it." } },
+    { "key": "stamp:kipper-row-smokehouse", "type": "stamp", "title": "Kipper Row Smokehouse", "subtitle": "Kipper Row", "fact": "Oak smoke since 1931", "rarity": "Uncommon", "url": "https://example.org/harbor-tour/kipper-row-smokehouse", "data": { "number": 5, "story": "The racks hang in a brick chimney two floors high. The staff stamp your card through the shop window." } },
+    { "key": "stamp:far-pier-light", "type": "stamp", "title": "The Far Pier Light", "subtitle": "End of the Far Pier", "fact": "Ninety-six steps to the lamp", "rarity": "Rare", "url": "https://example.org/harbor-tour/far-pier-light", "data": { "number": 6, "story": "The last stop and the longest walk. The guide hands out this stamp at the top, beside the lamp." } }
+  ]
+}

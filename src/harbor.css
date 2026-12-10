@@ -1,0 +1,252 @@
+/* The app's theme: the Card room's tokens, with this app's colors and system type. */
+.tt.harbor-theme {
+  --ground: #0f1c25;
+  --ground-2: #142632;
+  --surface: #1c3341;
+  --gold: #d9a74c;
+  --gold-2: #eecf8f;
+  --spot: #1f5f7a;
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-text: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* The app's own face. The kit's destination face draws it, under data-face="stamp". */
+.ttf[data-face="stamp"].ttf-typo .ttf-art {
+  background:
+    radial-gradient(ellipse 34% 5% at 50% 64%, rgba(246, 231, 189, 0.45) 0, transparent 100%),
+    linear-gradient(180deg, transparent 0 60%, rgba(10, 22, 30, 0.38) 60% 100%),
+    radial-gradient(circle at 50% 34%, #f6e7bd 0, #dcae55 13%, #2f7591 33%, #1a4358 58%, #0f1c25 88%);
+}
+
+html, body {
+  margin: 0;
+  background: #0f1c25;
+}
+
+.harbor-note {
+  margin: 0;
+  padding: 8px 16px;
+  background: #1c3341;
+  color: #eecf8f;
+  font: 500 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.harbor-note.is-error {
+  background: #5a1f1f;
+  color: #ffd9d4;
+}
+
+/* The visitor's panel: how stamps work, or the stamp just scanned. Phone first. */
+.harbor-panel {
+  padding: 16px;
+  background: #142632;
+  border-bottom: 1px solid #27465a;
+  color: #e4edf2;
+  font: 400 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.harbor-title {
+  margin: 0;
+  color: #eecf8f;
+  font: 600 21px/1.25 Georgia, "Times New Roman", serif;
+}
+
+.harbor-text {
+  margin: 6px 0 0;
+  max-width: 34em;
+  color: #b9cbd6;
+}
+
+.harbor-stamped {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* A rubber stamp's mark: two rings, the tour's name on an arc and the stop's number, set a little crooked. */
+.harbor-seal {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  color: #e0644f;
+  transform: rotate(-9deg);
+}
+
+.harbor-seal text { fill: currentColor; }
+
+.harbor-seal-words {
+  font: 700 9px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: 1.2px;
+}
+
+.harbor-seal-num {
+  font: 700 28px/1 Georgia, "Times New Roman", serif;
+}
+
+.harbor-refused .harbor-title { color: #ffc9bf; }
+
+@media (min-width: 720px) {
+  .harbor-panel { padding: 18px 24px; }
+}
+
+/* The staff page: one column, large targets, the QR code as big as the phone allows. */
+.staff {
+  box-sizing: border-box;
+  max-width: 460px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 20px 16px 32px;
+  color: #e4edf2;
+  font: 400 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.staff-kicker {
+  margin: 0;
+  color: #8fb2c4;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.staff-title {
+  margin: 2px 0 16px;
+  color: #eecf8f;
+  font: 600 26px/1.2 Georgia, "Times New Roman", serif;
+}
+
+.staff-form {
+  display: grid;
+  gap: 14px;
+}
+
+.staff-field {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.staff-field select,
+.staff-field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid #36586c;
+  border-radius: 10px;
+  background: #0b161d;
+  color: #f2f6f8;
+  font: 400 17px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.staff-field select:focus-visible,
+.staff-field input:focus-visible,
+.staff-btn:focus-visible,
+.staff-link a:focus-visible {
+  outline: 3px solid #eecf8f;
+  outline-offset: 2px;
+}
+
+.staff-btn {
+  min-height: 52px;
+  width: 100%;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: #1f5f7a;
+  color: #fff;
+  font: 600 18px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.staff-btn:hover { background: #266f8e; }
+.staff-btn:disabled { background: #22414f; color: #a9bfcb; cursor: default; }
+.staff-btn.is-quiet { background: transparent; border: 1px solid #36586c; color: #d6e3ea; }
+.staff-btn.is-quiet:hover { background: #1c3341; }
+
+.staff-msg {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.staff-msg.is-error { background: #5a1f1f; color: #ffd9d4; }
+.staff-msg.is-sample { background: #1c3341; color: #eecf8f; }
+.staff-msg code { font: 600 15px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; }
+
+.staff-how {
+  margin: 0;
+  color: #9fb8c6;
+  font-size: 14px;
+}
+
+.staff-stamp {
+  display: grid;
+  gap: 14px;
+}
+
+.staff-stop {
+  margin: 0;
+  color: #f2f6f8;
+  font: 600 22px/1.25 Georgia, "Times New Roman", serif;
+}
+
+.staff-qr {
+  position: relative;
+  width: min(100%, 360px);
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.staff-qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.staff-qr.is-expired svg { opacity: 0.12; }
+
+.staff-qr-over {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: #5a1f1f;
+  font: 700 20px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.staff-left {
+  margin: 0;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 17px;
+}
+
+.staff-left strong {
+  color: #eecf8f;
+  font-variant-numeric: tabular-nums;
+}
+
+.staff-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.staff-link {
+  margin: 0;
+  color: #9fb8c6;
+  font-size: 13px;
+}
+
+.staff-link a {
+  display: block;
+  margin-top: 4px;
+  color: #b8dcec;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  word-break: break-all;
+}

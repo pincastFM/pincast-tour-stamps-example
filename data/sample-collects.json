@@ -1,0 +1,10 @@
+{
+  "app": "harbor-tour",
+  "set": "harbor-tour-stamps",
+  "held": { "stamp": 3 },
+  "cards": [
+    { "key": "stamp:net-loft", "type": "stamp", "parent": null, "via": null, "collectedAt": "2026-10-17T10:04:00.000Z", "lastCollectedAt": "2026-10-17T10:04:00.000Z", "count": 1, "source": "anonymous" },
+    { "key": "stamp:tide-clock", "type": "stamp", "parent": null, "via": null, "collectedAt": "2026-10-17T10:21:00.000Z", "lastCollectedAt": "2026-10-17T10:21:00.000Z", "count": 1, "source": "anonymous" },
+    { "key": "stamp:ferry-bell", "type": "stamp", "parent": null, "via": null, "collectedAt": "2026-10-17T10:52:00.000Z", "lastCollectedAt": "2026-10-17T10:52:00.000Z", "count": 2, "source": "anonymous" }
+  ]
+}
