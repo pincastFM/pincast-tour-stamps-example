@@ -147,7 +147,7 @@ export async function runSetup({
     try {
       setAppId(root, appId, app.app.id)
     } catch (e) {
-      err(`The key is saved in .env, but the app's id couldn't be written (${e?.code ?? 'write failed'}). Set APP.id in shared/app.js to ${app.app.id}, run UPDATE_GOLDENS=1 npm test, then npm run setup again.\n`)
+      err(`The key is saved in .env, but the app's id couldn't be written (${e?.code ?? 'write failed'}). Set APP.id in shared/app.js to ${app.app.id}, run npm run goldens, then npm run setup again.\n`)
       return 1
     }
     appId = app.app.id
@@ -162,7 +162,7 @@ export async function runSetup({
       return 1
     }
     if (info.app !== appId) {
-      err(`The key in .env is for the app ${info.app}, and shared/app.js names ${appId}. Set APP.id in shared/app.js to ${info.app}, run UPDATE_GOLDENS=1 npm test, then npm run setup again.\n`)
+      err(`The key in .env is for the app ${info.app}, and shared/app.js names ${appId}. Set APP.id in shared/app.js to ${info.app}, run npm run goldens, then npm run setup again.\n`)
       return 1
     }
     if (!info.test) out('This is a live key: the set is real data, and no API call deletes it.\n')
