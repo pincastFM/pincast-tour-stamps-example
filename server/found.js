@@ -1,7 +1,7 @@
 // POST /api/found: a visitor's phone sends the stamp it scanned, { t }. The server checks the stamp, then
 // records that stop's card for this device's guest.
 import { SET_ID } from '../shared/app.js'
-import { actorId, guestFor } from './guest.js'
+import { actorId, readGuest } from './guest.js'
 import { guarded, readJson, refuseMethod, sendJson } from './http.js'
 import { keyFrom, keyRefusal, logLine, pincastFor, refusal } from './pincast.js'
 import { checkStamp, stampSettings } from './stamps.js'
@@ -28,7 +28,9 @@ export async function recordStamp(env = process.env, guest, form, fetchImpl = fe
   }
   const refused = keyRefusal(key, appId)
   if (refused) return refused
-  if (!guest?.token) return { status: 500, body: { error: 'This phone has no guest yet. Reload the page.' } }
+  // Only GET /api/collection makes a guest. If this route made one and its answer got lost, the next scan
+  // would come from a second person.
+  if (!guest?.token) return { status: 409, body: { error: 'This phone has no guest yet. Allow cookies, then scan the stamp again.' } }
 
   const actor = { id: actorId(guest.token, key), source: 'anonymous' }
   // `at` is the time the stamp was made, not the time of the scan. Pincast answers a collect sent again with
@@ -55,7 +57,6 @@ export function foundRoute(env = process.env, fetchImpl = fetch, options = {}) {
     if (refuseMethod(req, res, ['POST'])) return
     const form = await readJson(req)
     if (!form.ok) return sendJson(res, { status: form.status, body: { error: form.error } })
-    const guest = guestFor(req, res)
-    sendJson(res, await recordStamp(env, guest, form.value, fetchImpl, options))
+    sendJson(res, await recordStamp(env, { token: readGuest(req) }, form.value, fetchImpl, options))
   })
 }

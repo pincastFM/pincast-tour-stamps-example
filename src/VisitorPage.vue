@@ -21,10 +21,11 @@ const note = computed(() => {
 // The stamp's answer: null on the tour's front page, { busy } while the server checks it, then the server's body.
 const stamp = ref(token === null ? null : { busy: true })
 
-// The table loads only after the stamp is sent. A phone with no guest cookie yet then gets one guest, made by
-// the stamp's answer, instead of two made by two calls at once.
+// The cards' first answer sets this phone's guest cookie, and a stamp without one is refused. So the page waits
+// for that answer, then sends the stamp and loads the cards again.
 onMounted(async () => {
   if (token === null) return
+  if (!tabletop.collection.value) await tabletop.load()
   stamp.value = await sendStamp(token)
   await tabletop.load()
 })
@@ -60,5 +61,5 @@ onMounted(async () => {
       <p class="harbor-text">{{ stamp.error }}</p>
     </div>
   </section>
-  <Tabletop :tabletop="tabletop" :autoload="token === null" />
+  <Tabletop :tabletop="tabletop" />
 </template>

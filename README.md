@@ -46,9 +46,10 @@ Building on Pincast is free: keys, the card kit, sign-in, test apps and a listin
 
 1. When staff type the PIN on the staff page, the server hashes it and `STAFF_PIN` and compares them in constant time.
 2. It makes a token from the stop's id, a time ten minutes on, and an HMAC-SHA256 of those two keyed with `STAMP_SECRET`. The QR code and the link both open `/stamp?t=<token>`.
-3. A visitor's phone opens the link. The page takes the token out of the address bar and sends it to `POST /api/found`.
+3. A visitor's phone opens the link. The page takes the token out of the address bar, waits for its first call, `GET /api/collection`, then sends the token to `POST /api/found`.
 4. The server checks the token's shape, then its signature (a constant-time compare), then that the stop is on the tour, then the time. A token someone edits to another stop's id or a later time fails the signature.
 5. Then it records the card: `postCollect('harbor-tour-stamps', { card: 'stamp:<stop>', actor: { id, source: 'anonymous' }, at })`. The person is this phone's guest, from a cookie the server made. `at` is the time the staff page made the stamp, so a second scan of one stamp changes nothing, and a stamp made later at the same stop counts as another visit.
+6. Only `GET /api/collection` makes a guest. A stamp from a phone with no guest cookie answers 409 and records nothing: if this route made the guest and its answer got lost, the next scan would come from a second person.
 
 ## What the check can't stop
 
@@ -88,7 +89,7 @@ The settings live in `.env` (see `.env.example`): `PINCAST_KEY`, `PINCAST_CLAIM_
 ## Check it
 
 ```sh
-npm test        # 73 tests, none of which reach Pincast
+npm test        # 77 tests, none of which reach Pincast
 npm run build   # builds the page into dist
 npm start       # serves dist and the routes on http://127.0.0.1:4173
 ```

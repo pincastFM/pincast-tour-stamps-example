@@ -153,13 +153,15 @@ describe('the route over HTTP', () => {
     expect(collects()[0].body.actor).toEqual({ id: `test_${GUEST}`, source: 'anonymous' })
   })
 
-  it('a phone with no cookie yet gets a guest, and the collect goes to that guest', async () => {
+  it('never makes a guest for a stamp, and refuses a cookie this server did not make', async () => {
     server = await serve(foundRoute(env(), localOnly, { log }))
-    const res = await post(server.url, { t: stamp('kipper-row-smokehouse', SECRET, new Date()) })
-    expect(res.status).toBe(200)
-    const made = setCookieToken(res)
-    expect(made).toMatch(/^[a-f0-9]{32}$/)
-    expect(collects()[0].body.actor.id).toBe(`test_${made}`)
+    for (const none of ['', 'pincast_guest=someone-else']) {
+      const res = await post(server.url, { t: stamp('kipper-row-smokehouse', SECRET, new Date()) }, { cookie: none })
+      expect(res.status).toBe(409)
+      expect(setCookieToken(res)).toBeNull()
+      expect((await res.json()).error).toContain('scan the stamp again')
+    }
+    expect(api.requests).toHaveLength(0)
   })
 
   it('a 429 keeps its Retry-After header on the way to the page', async () => {
